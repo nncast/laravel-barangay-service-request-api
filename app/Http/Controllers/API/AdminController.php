@@ -159,7 +159,7 @@ class AdminController extends Controller
             'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
             'phone' => 'nullable|string|max:20',
-            'address' => 'nullable|string',
+            'address' => 'nullable|string|max:500',
             'role' => 'required|in:resident,staff,admin',
         ]);
 
@@ -197,7 +197,7 @@ class AdminController extends Controller
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:150',
             'phone' => 'sometimes|nullable|string|max:20',
-            'address' => 'sometimes|nullable|string',
+            'address' => 'sometimes|nullable|string|max:500',
             'role' => 'sometimes|required|in:resident,staff,admin',
             'is_active' => 'sometimes|required|boolean',
         ]);

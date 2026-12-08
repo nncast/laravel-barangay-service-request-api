@@ -29,7 +29,7 @@ class RequestController extends Controller
                 Rule::exists('categories', 'id')->where('is_active', true),
             ],
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'required|string|max:5000',
             'priority' => 'nullable|in:low,normal,high,urgent',
         ]);
 

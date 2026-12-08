@@ -52,6 +52,25 @@ class ApiTest extends TestCase
             ->assertJsonStructure(['token']);
     }
 
+    public function test_overlong_text_is_rejected_before_it_reaches_the_database(): void
+    {
+        // TEXT columns cap out on MySQL; too-long input must be a 422, not a 500
+        $this->postJson('/api/register', [
+            'name' => 'Long Address',
+            'email' => 'long@example.com',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+            'address' => str_repeat('a', 501),
+        ])->assertUnprocessable()->assertJsonValidationErrors(['address']);
+
+        Sanctum::actingAs($this->user());
+        $this->postJson('/api/requests', [
+            'category_id' => $this->category()->id,
+            'title' => 'Clearance',
+            'description' => str_repeat('a', 5001),
+        ])->assertUnprocessable()->assertJsonValidationErrors(['description']);
+    }
+
     public function test_register_cannot_choose_a_role(): void
     {
         $this->postJson('/api/register', [
